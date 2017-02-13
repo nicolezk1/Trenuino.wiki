@@ -2,10 +2,12 @@
 ##Componentes utilizados e fundamentações teóricas
 
 ###Sensor ultrassônico HC-SR04  
-Este módulo possui um circuito pronto com emissor (trigger) e receptor (echo) acoplados. Ativando o pino trig,  o módulo emite ondas sonoras e ao encontrar um obstáculo, no caso uma parede, a onda é refletida e captada pelo sensor echo. 
+Este módulo possui um circuito pronto com emissor (trigger) e receptor (echo) acoplados. Ativando o pino trig,  o módulo emite ondas sonoras e ao encontrar um obstáculo, no caso uma parede, a onda é refletida e captada pelo sensor echo.   
+
 ![sensor ultrassônico](https://pandoralab.com.br/wp-content/uploads/2016/08/Modulo-HC-SR04-Pinagem-300x177.jpg)
-![funcionamento do sensor](https://pandoralab.com.br/wp-content/uploads/2016/08/DESENHO-SENSOR-DISTANCIA-VALENDO-300x288.png)  
-Dado a diferença de tempo da emissão e recepção, podemos calcular a distância do sensor até o obstáculo utilizando a seguinte equação: distância = (tempo*0.034/2) cm, onde 340 m/s a velocidade do som aproximado e dividido por 2 pelo motivo da ida e volta do som.
+![funcionamento do sensor](https://pandoralab.com.br/wp-content/uploads/2016/08/DESENHO-SENSOR-DISTANCIA-VALENDO-300x288.png)    
+
+Dado a diferença de tempo da emissão e recepção, podemos calcular a distância do sensor até o obstáculo utilizando a seguinte equação: distância = (tempo*0.034/2) cm, onde 340 m/s a velocidade do som aproximado e dividido por 2 pelo motivo da ida e volta do som.   
 Este sensor é capaz de mensurar distâncias de 3 cm a 400 cm com ótima precisão; mas possui um ângulo de leitura precisa em uma faixa de 30°,  logo, o posicionamento do sensor é importante (melhor posição quando perpendicular à parede).    
 ![melhor ângulo de leitura](https://pandoralab.com.br/wp-content/uploads/2016/08/angle-sensor-ultrassonic-300x280.jpg)
 
