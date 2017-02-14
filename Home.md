@@ -1,7 +1,7 @@
 O **Trenuino** consiste em uma aplicação do Arduino para mapear a planta de um cômodo, fornecendo também seu perímetro e sua área. São utilizados componentes de hardware para a aquisição e um programa em software (Python) para efetuar os cálculos e exibir os resultados.
 
 ##Esquemático
-
+![esquematico](https://github.com/nicolezk1/Trenuino/blob/master/Imagens/schematic.png)
 
 ##Componentes utilizados e fundamentação teórica
 
