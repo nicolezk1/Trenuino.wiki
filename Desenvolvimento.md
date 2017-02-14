@@ -69,7 +69,7 @@ void FuncaoParar() {
 }
 ```
 
-Também foi notada a necessidade, de no caso de ser selecionado o botão Stop, é necessário retornar o motor para a posição inicial, fazer a limpeza do vetor que contém as medidas que já foram coletadas, preenchendo com zero todas as posições, setar o estado para PARADO, e isso é feito dentro da própria função ObterMedidas()
+Também foi notada a necessidade, de no caso de ser selecionado o botão Stop, é necessário retornar o motor para a posição inicial, fazer a limpeza do vetor que contém as medidas que já foram coletadas, preenchendo com zero todas as posições, setar o estado para PARADO, e isso é feito dentro da própria função ObterMedidas().
 ```C
     else if (estadoExecucao == INTERROMPENDO) {
       myStepper.step((-1) * numeroPassos);
