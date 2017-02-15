@@ -4,4 +4,4 @@ A seguir, deve-se ligar todo o equipamento (o arduino e a fonte de alimentação
 
 Após as medições terem completado (quando o motor retorna para a posição inicial), deve-se retirar o cartão micro-SD do shield e inseri-lo em um computador com Python instalado. Deve-se, então, apenas executar o arquivo trenuino.py para que o programa calcule, a partir do arquivo MEDICAO.csv criado pelo arduino, a área e o perímetro do cômodo, salvando-os em um arquivo .txt, e crie uma imagem .png com o formato aproximado do cômodo.
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/Wh203odG7pI&feature=youtu.be/0.jpg)](https://www.youtube.com/watch?v=Wh203odG7pI&feature=youtu.be)
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/Wh203odG7/0.jpg)](https://www.youtube.com/watch?v=Wh203odG7)
