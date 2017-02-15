@@ -1,4 +1,4 @@
-Inicialmente, foram feitas a implementação e testes do sensor ultrassônico para fazer medidas, de forma, que os valores lidos eram manipulados de forma a encontrar a distância entre o sensor e o obstáculo.
+Inicialmente, foram feitas a implementação e testes do sensor ultrassônico para fazer medidas, de forma que os valores lidos eram manipulados para se encontrar a distância entre o sensor e o obstáculo.
 ```C
 float medirDistancia(int trigPin, int echoPin){
     // Reseta o trigPin
@@ -17,8 +17,8 @@ float medirDistancia(int trigPin, int echoPin){
 }
 ```
 
-Após a implementação do sensor ultrassônico, foi implementado o motor de passos e integrado com a função que obtém a medida lida pelo sensor. Foi definido que o motor faria passos de 1.8° totalizando 200 passos por revolução, e a cada passo, o sensor mediria a distância e retornaria num vetor temporário, os valores medidos pelo sensor em cada posição. Após isso, inicialmente foi implementado que seria extraída a média desses valores para ser utilizado como medida da distância obtida. Porém, após alguns testes, foi notado, que o melhor método para se obter um valor mais próximo do real para a distância obtida, era calcular a mediana das medidas, e então, isso foi substituído no código.
-Então, é salvo num vetor de medidas, os valores de distância e o grau medido, que é calculado multiplicando o passo atual do motor por 1,8 e a partir disso, essas medidas são mostradas no monitor serial, e esse processo se repete para todos os passos subsequentes do motor.
+Após a implementação do sensor ultrassônico, foi implementado o motor de passos integrado com a função que obtém a medida lida pelo sensor. Foi definido que o motor faria passos de 1.8° totalizando 200 passos por revolução e, a cada passo, o sensor mediria a distância e retornaria num vetor temporário, os valores medidos pelo sensor em cada posição. Após isso, inicialmente foi implementado que seria extraída a média desses valores para ser utilizado como medida da distância obtida. Porém, após alguns testes, foi notado que o melhor método para se obter um valor mais próximo do real para a distância obtida era calcular a mediana das medidas. Com isso, o código inicial foi alterado.
+Assim, é salvo, num vetor de medidas, os valores de distância e o grau de cada passo. Além disso, essas medidas são mostradas no monitor serial, repetindo-se o processo para todos os passos subsequentes do motor.
 ```C
 void obterMedidas() {
   float distanciasTemporarias[nMedidas];
@@ -69,7 +69,7 @@ void FuncaoParar() {
 }
 ```
 
-Também foi notada a necessidade, de no caso de ser selecionado o botão Stop, é necessário retornar o motor para a posição inicial, fazer a limpeza do vetor que contém as medidas que já foram coletadas, preenchendo com zero todas as posições, setar o estado para PARADO, e isso é feito dentro da própria função ObterMedidas().
+Também foi notada a necessidade de, no caso de ser selecionado o botão Stop, retornar o motor para a posição inicial, efetuando uma limpeza do vetor que contém as medidas que já foram coletadas (preenchendo com zero todas as posições) e setando o estado para PARADO, o que é feito dentro da própria função ObterMedidas().
 ```C
     else if (estadoExecucao == INTERROMPENDO) {
       myStepper.step((-1) * numeroPassos);
@@ -89,7 +89,7 @@ Também foi notada a necessidade, de no caso de ser selecionado o botão Stop, �
 }
 ```
 
-A partir disso, o projeto já fazia a maioria das funções esperadas, que era a coleta basicamente a coleta de dados e o armazenamento em um vetor de medidas. Porém, para se fazer a análise dos dados, seria necessário que esses dados fossem exportados, para serem analisados externamente num programa computacional. Para isso, foi feita a instalação de um módulo de cartão SD, que armazenaria as informações coletadas em um arquivo .csv, para que o mesmo pudesse ser utilizado na fase de análise.
+A partir disso, o projeto já fazia a maioria das funções esperadas, que era a coleta basicamente a coleta de dados e o armazenamento em um vetor de medidas. Porém, para se fazer a análise dos dados, seria necessário que esses dados fossem exportados, para serem analisados externamente num programa externo. Para isso, foi feita a instalação de um módulo de cartão SD, que armazenaria as informações coletadas em um arquivo .csv, para que o mesmo pudesse ser utilizado na fase de análise.
 Para isso, foi implementada a função escreveArquivo(), responsável por desempenhar este papel e que é chamada na função loop(). O que ela faz é varrer as 200 posições do vetor de medidas, copiando em cada linha do arquivo .csv, medidas[i].grau e medidas[i].distância. Após isso ele informa se o arquivo foi salvo com sucesso e fecha o arquivo. Caso ele não consiga abrir o arquivo, ele gera uma mensagem de erro.
 ```C
 void escreveArquivo(){ // Função que escreve no arquivo as medidas + virgula + graus:
@@ -110,6 +110,6 @@ void escreveArquivo(){ // Função que escreve no arquivo as medidas + virgula +
 }
 ```
 
-E por fim, foi desenvolvido um programa na linguagem python, que é responsável por tratar os dados coletados e armazenados no arquivo medidas.csv. Este programa calcula o perímetro e a área medida, e através dos dados coletados, e com algumas correções de dados discrepantes, extrapola uma figura com o formato aproximado ao do ambiente que foi medido.
+Por fim, foi desenvolvido um programa na linguagem Python, que é responsável por tratar os dados coletados e armazenados no arquivo medidas.csv. Este programa gera uma imagem (aproximada) da região mapeada e calcula o perímetro e a área da mesma, através dos dados coletados, e com algumas correções de dados discrepantes.
 
 
